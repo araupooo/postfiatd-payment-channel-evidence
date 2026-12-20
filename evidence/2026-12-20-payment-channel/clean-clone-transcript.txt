@@ -1,0 +1,261 @@
+$ git clone <staged pack> && cd evidence/2026-12-20-payment-channel
+$ python3 harness/model.py
+HARNESS PASS: all 38 cases passed
+{
+  "auth_message_sha256": "e769120ff89836dfc9c4c4e94df55df31d01b7e276923e380a54b0b2d9ba893d",
+  "cases": [
+    {
+      "actual": "tesSUCCESS:created",
+      "case": "create_valid",
+      "expected": "tesSUCCESS:created",
+      "pass": true
+    },
+    {
+      "actual": [
+        1,
+        80000000,
+        0
+      ],
+      "case": "create_owner_count_and_sequester",
+      "expected": [
+        1,
+        80000000,
+        0
+      ],
+      "pass": true
+    },
+    {
+      "actual": "temBAD_AMOUNT",
+      "case": "create_bad_amount",
+      "expected": "temBAD_AMOUNT",
+      "pass": true
+    },
+    {
+      "actual": "temDST_IS_SRC",
+      "case": "create_dst_is_src",
+      "expected": "temDST_IS_SRC",
+      "pass": true
+    },
+    {
+      "actual": "temMALFORMED",
+      "case": "create_bad_pubkey",
+      "expected": "temMALFORMED",
+      "pass": true
+    },
+    {
+      "actual": "tecINSUFFICIENT_RESERVE",
+      "case": "create_insufficient_reserve",
+      "expected": "tecINSUFFICIENT_RESERVE",
+      "pass": true
+    },
+    {
+      "actual": "tecUNFUNDED",
+      "case": "create_unfunded",
+      "expected": "tecUNFUNDED",
+      "pass": true
+    },
+    {
+      "actual": "tecNO_DST",
+      "case": "create_no_dst",
+      "expected": "tecNO_DST",
+      "pass": true
+    },
+    {
+      "actual": "tecNO_PERMISSION",
+      "case": "create_disallow_incoming",
+      "expected": "tecNO_PERMISSION",
+      "pass": true
+    },
+    {
+      "actual": [
+        "tecDST_TAG_NEEDED",
+        "tesSUCCESS:created"
+      ],
+      "case": "create_dest_tag_needed",
+      "expected": [
+        "tecDST_TAG_NEEDED",
+        "tesSUCCESS:created"
+      ],
+      "pass": true
+    },
+    {
+      "actual": "tecEXPIRED",
+      "case": "create_expired_cancel_after",
+      "expected": "tecEXPIRED",
+      "pass": true
+    },
+    {
+      "actual": "tesSUCCESS:created",
+      "case": "invalid_settle_delay_zero_not_rejected_in_preflight",
+      "expected": "tesSUCCESS:created",
+      "pass": true
+    },
+    {
+      "actual": "tesSUCCESS:funded:amount=25000000",
+      "case": "fund_valid",
+      "expected": "tesSUCCESS:funded:amount=25000000",
+      "pass": true
+    },
+    {
+      "actual": "tecNO_PERMISSION",
+      "case": "fund_non_owner",
+      "expected": "tecNO_PERMISSION",
+      "pass": true
+    },
+    {
+      "actual": "tecNO_ENTRY",
+      "case": "fund_no_entry",
+      "expected": "tecNO_ENTRY",
+      "pass": true
+    },
+    {
+      "actual": "temBAD_EXPIRATION",
+      "case": "fund_bad_expiration_below_settle_delay",
+      "expected": "temBAD_EXPIRATION",
+      "pass": true
+    },
+    {
+      "actual": "tesSUCCESS:funded:amount=26000000",
+      "case": "fund_expiration_at_minimum_ok",
+      "expected": "tesSUCCESS:funded:amount=26000000",
+      "pass": true
+    },
+    {
+      "actual": "tesSUCCESS:claimed:balance=8000000",
+      "case": "claim_valid_signed",
+      "expected": "tesSUCCESS:claimed:balance=8000000",
+      "pass": true
+    },
+    {
+      "actual": 58000000,
+      "case": "claim_pays_delta_only",
+      "expected": 58000000,
+      "pass": true
+    },
+    {
+      "actual": "tecUNFUNDED_PAYMENT",
+      "case": "claim_over_amount",
+      "expected": "tecUNFUNDED_PAYMENT",
+      "pass": true
+    },
+    {
+      "actual": "temBAD_SIGNATURE",
+      "case": "claim_wrong_signature",
+      "expected": "temBAD_SIGNATURE",
+      "pass": true
+    },
+    {
+      "actual": "temBAD_SIGNATURE",
+      "case": "claim_dst_without_signature",
+      "expected": "temBAD_SIGNATURE",
+      "pass": true
+    },
+    {
+      "actual": "temBAD_SIGNER",
+      "case": "claim_wrong_pubkey",
+      "expected": "temBAD_SIGNER",
+      "pass": true
+    },
+    {
+      "actual": "tecUNFUNDED_PAYMENT",
+      "case": "claim_not_above_paid_balance",
+      "expected": "tecUNFUNDED_PAYMENT",
+      "pass": true
+    },
+    {
+      "actual": "tecNO_PERMISSION",
+      "case": "claim_third_party",
+      "expected": "tecNO_PERMISSION",
+      "pass": true
+    },
+    {
+      "actual": "temMALFORMED",
+      "case": "claim_close_and_renew_both",
+      "expected": "temMALFORMED",
+      "pass": true
+    },
+    {
+      "actual": "temBAD_AMOUNT",
+      "case": "claim_balance_above_authorized_amount",
+      "expected": "temBAD_AMOUNT",
+      "pass": true
+    },
+    {
+      "actual": "temMALFORMED",
+      "case": "claim_signature_without_pubkey",
+      "expected": "temMALFORMED",
+      "pass": true
+    },
+    {
+      "actual": "tesSUCCESS:close-requested:expiration=4600",
+      "case": "close_by_src_sets_settle_expiration",
+      "expected": "tesSUCCESS:close-requested:expiration=4600",
+      "pass": true
+    },
+    {
+      "actual": "tecNO_PERMISSION",
+      "case": "renew_by_dst_rejected",
+      "expected": "tecNO_PERMISSION",
+      "pass": true
+    },
+    {
+      "actual": "tesSUCCESS:claimed:balance=8000000",
+      "case": "renew_by_src_clears_expiration",
+      "expected": "tesSUCCESS:claimed:balance=8000000",
+      "pass": true
+    },
+    {
+      "actual": "tesSUCCESS:closed:refund=12000000:owner_count=0",
+      "case": "close_by_dst_immediate_refund_and_owner_count",
+      "expected": "tesSUCCESS:closed:refund=12000000:owner_count=0",
+      "pass": true
+    },
+    {
+      "actual": "tecNO_TARGET",
+      "case": "duplicate_claim_on_closed_channel",
+      "expected": "tecNO_TARGET",
+      "pass": true
+    },
+    {
+      "actual": "tesSUCCESS:closed:refund=20000000:owner_count=0",
+      "case": "post_expiry_claim_closes_and_refunds",
+      "expected": "tesSUCCESS:closed:refund=20000000:owner_count=0",
+      "pass": true
+    },
+    {
+      "actual": "tesSUCCESS:closed:refund=0:owner_count=0",
+      "case": "close_dry_channel_immediate",
+      "expected": "tesSUCCESS:closed:refund=0:owner_count=0",
+      "pass": true
+    },
+    {
+      "actual": "amendment-blocked:featureCredentials",
+      "case": "amendment_blocked_credentials",
+      "expected": "amendment-blocked:featureCredentials",
+      "pass": true
+    },
+    {
+      "actual": "temINVALID_FLAG",
+      "case": "amendment_blocked_invalid_flag_fix1543",
+      "expected": "temINVALID_FLAG",
+      "pass": true
+    },
+    {
+      "actual": "e769120ff89836dfc9c4c4e94df55df31d01b7e276923e380a54b0b2d9ba893d",
+      "case": "auth_message_sha256_full",
+      "expected": "e769120ff89836dfc9c4c4e94df55df31d01b7e276923e380a54b0b2d9ba893d",
+      "pass": true
+    }
+  ],
+  "overall_pass": true,
+  "pinned_commit": "0085a1ff885d6a446369cf73a4430f75af22be55"
+}
+exit:0
+$ sha256sum -c MANIFEST.sha256
+REPORT.md: OK
+INDEX.md: OK
+harness/model.py: OK
+logs/harness.json: OK
+logs/harness.log: OK
+CLEAN CLONE PASS (local staged clone; CI repeats from public repo at exact commit)
+--- manifest regenerated after transcript to cover it; CI verifies final manifest from public clean clone ---
